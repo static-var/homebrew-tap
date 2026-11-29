@@ -1,6 +1,6 @@
 class Nearleaf < Formula
   desc "Your Nearleaf note and drawing in the terminal, for you and your coding agents"
-  homepage "https://nearleaf.page"
+  homepage "https://nearleaf.page/agents"
   version "1.1.2"
 
   on_macos do

@@ -18,8 +18,8 @@ Run `nearleaf status --json` and act on the exit code:
 | --- | --- | --- |
 | 0 | Signed in, Pro active | Go ahead. |
 | 3 | This computer is not signed in | Ask the user to run `nearleaf login` in their own terminal. Never run it yourself. Never ask for, read or type their password. |
-| 4 | No Nearleaf Pro | Tell the user that Nearleaf in the terminal needs Pro, which they can subscribe to in the Nearleaf app. Stop. |
-| 127 | Not installed | Ask the user to install it: `brew install static-var/tap/nearleaf`, or `curl -fsSL https://nearleaf.page/install.sh \| sh`. |
+| 4 | No Nearleaf Pro | Tell the user that Nearleaf in the terminal needs Pro, which they can subscribe to in the Nearleaf app. If they just subscribed, ask them to wait a minute and try again. Stop. |
+| 127 (or PowerShell `CommandNotFoundException`) | Not installed | Ask the user to install it: macOS/Linux `brew install static-var/tap/nearleaf` or `curl -fsSL https://nearleaf.page/install.sh \| sh`; Windows PowerShell `irm https://nearleaf.page/install.ps1 \| iex`. |
 
 ## Commands
 
@@ -29,7 +29,7 @@ Run `nearleaf status --json` and act on the exit code:
 | Add a line at the end | `nearleaf append "text"` | `✓ Added 1 line` on stderr |
 | Add a line at the start | `nearleaf append --top "text"` | Same |
 | Change part of the note | `nearleaf replace "old" "new"` | `✓ Replaced 1 match` |
-| Delete part of the note | `nearleaf replace "old" ""` | Same |
+| Delete part of the note | `nearleaf replace "old" ""` (PowerShell 5.1 / <7.3 for unquoted text: `nearleaf replace 'old' '""'`; for quotes, use PowerShell 7.3+) | Same |
 | Save the drawing | `nearleaf drawing export /abs/path/drawing.png` | The PNG file; its size and stroke count on stderr |
 | Check the account | `nearleaf status --json` | Signed in, Pro, this computer, terminals used |
 
@@ -68,7 +68,7 @@ EOF
 | 3 | Not signed in | See "Before the first call". |
 | 4 | No Pro | See "Before the first call". |
 | 5 | `replace`: the old text is not in the note, or appears more than once | Run `nearleaf read`, then use a longer, exact piece of the note as the old text. |
-| 6 | Can't reach Nearleaf, and nothing was changed | If your shell has no network (a sandbox), ask to run the command with network access. Otherwise try once more, then tell the user they seem to be offline. |
+| 6 | Can't reach Nearleaf (for note edits, nothing was changed) | If your shell has no network (a sandbox), ask to run the command with network access. Otherwise, for note, read or `logout` commands, retry once: if the retry also exits 6, tell the user Nearleaf is still unreachable, and otherwise handle the new result; for `login` (which only the user runs), ask the user to check the network and run `nearleaf login` again, and if the Nearleaf app then lists an extra Unnamed terminal, to sign it out there, then stop. |
 | 7 | The connection ended after a change went out, so it may be saved | Run `nearleaf read` and check before you run the change again, so it is not made twice. |
 
 ## Rules

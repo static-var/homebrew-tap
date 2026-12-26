@@ -1,26 +1,26 @@
 class BuildBrief < Formula
   desc "Reduce noisy Gradle output into concise build summaries"
   homepage "https://bb.staticvar.dev"
-  version "0.3.0"
+  version "0.3.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/static-var/build-brief/releases/download/v0.3.0/build-brief_0.3.0_darwin_arm64.tar.gz"
-      sha256 "a4446c7c8f9e0df0efc633b048436bd4f357a3401f9fa412f28406e373321823"
+      url "https://github.com/static-var/build-brief/releases/download/v0.3.1/build-brief_0.3.1_darwin_arm64.tar.gz"
+      sha256 "a09ecac85f1dfa341f444f5daa1e699d7f3e74974c76d7ce0b0960bf0a76601e"
     elsif Hardware::CPU.intel?
-      url "https://github.com/static-var/build-brief/releases/download/v0.3.0/build-brief_0.3.0_darwin_amd64.tar.gz"
-      sha256 "07f1e9693501d523181ed8f9449a85cba477f0925413c91652ba459447f9f589"
+      url "https://github.com/static-var/build-brief/releases/download/v0.3.1/build-brief_0.3.1_darwin_amd64.tar.gz"
+      sha256 "8206977031afe58da09c33b774c0749b25a28ae8cb254b72f230d7921ad24ff1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/static-var/build-brief/releases/download/v0.3.0/build-brief_0.3.0_linux_arm64.tar.gz"
-      sha256 "a918b9f98fadc3e87bea4c90e9738ca3b105ec8c8d36d42c03e9e3cdbf14fae1"
+      url "https://github.com/static-var/build-brief/releases/download/v0.3.1/build-brief_0.3.1_linux_arm64.tar.gz"
+      sha256 "2075568eed885ad2d06b6d900b9e32b5f753c5c768f2220e9538d4d73e2c0d05"
     elsif Hardware::CPU.intel?
-      url "https://github.com/static-var/build-brief/releases/download/v0.3.0/build-brief_0.3.0_linux_amd64.tar.gz"
-      sha256 "44cdd0d0baace86fba8a1c17dc50e0b5fddc99e805285cf0c745d094fcbece37"
+      url "https://github.com/static-var/build-brief/releases/download/v0.3.1/build-brief_0.3.1_linux_amd64.tar.gz"
+      sha256 "9c111bd64f4056735d17edd0dbfa6ee6fc91dde6a17a0c6f2be954b1b966229f"
     end
   end
 
